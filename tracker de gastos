@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tracker de Gastos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:20px; }
+    h1, h2 { color:#333; }
+    table { border-collapse: collapse; width:100%; margin-bottom:20px; background:#fff; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+    th { background:#eaeaea; }
+    input, select { width:100%; padding:5px; }
+    .dashboard { display:flex; gap:20px; }
+    .card { background:#fff; padding:15px; border-radius:8px; width:200px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+    button { padding:10px 15px; background:#4CAF50; color:white; border:none; border-radius:5px; cursor:pointer; }
+    button:hover { background:#45a049; }
+  </style>
+</head>
+<body>
+
+<h1>Tracker de Gastos (Versión Web)</h1>
+
+<h2>Registro de Gastos</h2>
+<table id="tablaDatos">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Descripción</th>
+      <th>Categoría</th>
+      <th>Monto (Bs)</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><input type="date"></td>
+      <td><input type="text"></td>
+      <td>
+        <select>
+          <option>Alimentación</option>
+          <option>Transporte</option>
+          <option>Servicios</option>
+          <option>Educación</option>
+          <option>Salud</option>
+          <option>Ocio</option>
+        </select>
+      </td>
+      <td><input type="number" class="monto"></td>
+      <td>
+        <select class="tipo">
+          <option>Fijo</option>
+          <option>Variable</option>
+        </select>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<button onclick="agregarFila()">Agregar gasto</button>
+<button onclick="calcular()">Calcular</button>
+
+<h2>Dashboard</h2>
+<div class="dashboard">
+  <div class="card">
+    <h3>Total de Gastos</h3>
+    <p id="total">0 Bs</p>
+  </div>
+  <div class="card">
+    <h3>Promedio</h3>
+    <p id="promedio">0 Bs</p>
+  </div>
+</div>
+
+<script>
+function agregarFila() {
+  const tabla = document.getElementById('tablaDatos').getElementsByTagName('tbody')[0];
+  const nuevaFila = tabla.rows[0].cloneNode(true);
+  nuevaFila.querySelectorAll('input').forEach(input => input.value = '');
+  tabla.appendChild(nuevaFila);
+}
+
+function calcular() {
+  const montos = document.querySelectorAll('.monto');
+  let suma = 0;
+  let contador = 0;
+
+  montos.forEach(m => {
+    if (m.value !== '') {
+      suma += parseFloat(m.value);
+      contador++;
+    }
+  });
+
+  document.getElementById('total').innerText = suma.toFixed(2) + ' Bs';
+  document.getElementById('promedio').innerText = contador > 0 ? (suma/contador).toFixed(2) + ' Bs' : '0 Bs';
+}
+</script>
+
+</body>
+</html>
